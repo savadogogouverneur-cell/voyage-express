@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin - Voyage Express</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial; background: #f0f8ff; }
+        .navbar {
+            background: linear-gradient(135deg, #1a73e8, #0d47a1);
+            padding: 15px 30px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .navbar a { color: white; text-decoration: none; }
+        h1 { text-align: center; color: #1a73e8; padding: 30px; }
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            padding: 0 30px 30px;
+        }
+        .stat-carte {
+            background: white;
+            padding: 20px 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            min-width: 150px;
+        }
+        .stat-carte .nombre {
+            font-size: 36px;
+            font-weight: bold;
+            color: #1a73e8;
+        }
+        .stat-carte .label { color: #666; }
+        .section {
+            padding: 20px 40px;
+        }
+        .section h2 {
+            color: #333;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #1a73e8;
+            padding-bottom: 8px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        th {
+            background: #1a73e8;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+        td { padding: 12px; border-bottom: 1px solid #eee; }
+        tr:hover { background: #f5f5f5; }
+        .badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: white;
+        }
+        .badge-bleu { background: #1a73e8; }
+        .badge-vert { background: #2e7d32; }
+        .badge-orange { background: #e65100; }
+        .footer {
+            background: #0d47a1;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <div>✈️ Voyage Express — Admin</div>
+        <a href="/">← Retour au site</a>
+    </div>
+
+    <h1>📊 Tableau de bord</h1>
+
+    <!-- STATS -->
+    <div class="stats">
+        <div class="stat-carte">
+            <div class="nombre">{{ reservations|length }}</div>
+            <div class="label">🏨 Réservations</div>
+        </div>
+        <div class="stat-carte">
+            <div class="nombre">{{ billets|length }}</div>
+            <div class="label">✈️ Billets vendus</div>
+        </div>
+        <div class="stat-carte">
+            <div class="nombre">{{ visas|length }}</div>
+            <div class="label">📄 Demandes visa</div>
+        </div>
+    </div>
+
+    <!-- RESERVATIONS -->
+    <div class="section">
+        <h2>🏨 Réservations d'hôtel</h2>
+        <table>
+            <tr>
+                <th>#</th>
+                <th>Ville</th>
+                <th>Date</th>
+                <th>Jours</th>
+                <th>Voyageurs</th>
+                <th>Créé le</th>
+            </tr>
+            {% for r in reservations %}
+            <tr>
+                <td>{{ r.id }}</td>
+                <td><span class="badge badge-bleu">{{ r.ville }}</span></td>
+                <td>{{ r.date }}</td>
+                <td>{{ r.jours }} jours</td>
+                <td>{{ r.voyageurs }} personnes</td>
+                <td>{{ r.created_at.strftime("%d/%m/%Y %H:%M") }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <!-- BILLETS -->
+    <div class="section" style="margin-top:30px;">
+        <h2>✈️ Billets d'avion</h2>
+        <table>
+            <tr>
+                <th>#</th>
+                <th>Ville</th>
+                <th>Classe</th>
+                <th>Prix</th>
+                <th>Créé le</th>
+            </tr>
+            {% for b in billets %}
+            <tr>
+                <td>{{ b.id }}</td>
+                <td><span class="badge badge-vert">{{ b.ville }}</span></td>
+                <td>{{ b.classe }}</td>
+                <td>{{ b.prix }}€</td>
+                <td>{{ b.created_at.strftime("%d/%m/%Y %H:%M") }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <!-- VISAS -->
+    <div class="section" style="margin-top:30px;">
+        <h2>📄 Demandes de visa</h2>
+        <table>
+            <tr>
+                <th>#</th>
+                <th>Nom</th>
+                <th>Nationalité</th>
+                <th>Passeport</th>
+                <th>Destination</th>
+                <th>Type visa</th>
+                <th>Créé le</th>
+            </tr>
+            {% for v in visas %}
+            <tr>
+                <td>{{ v.id }}</td>
+                <td>{{ v.nom }}</td>
+                <td>{{ v.nationalite }}</td>
+                <td>{{ v.passeport }}</td>
+                <td><span class="badge badge-orange">{{ v.ville }}</span></td>
+                <td>{{ v.type_visa }}</td>
+                <td>{{ v.created_at.strftime("%d/%m/%Y %H:%M") }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <div class="footer">
+        <p>© 2026 Voyage Express — Tableau de bord administrateur</p>
+    </div>
+
+</body>
+</html>

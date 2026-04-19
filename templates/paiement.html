@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Paiement - Voyage Express</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: Arial;
+            background: linear-gradient(135deg, #1a73e8, #0d47a1);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .carte {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            width: 450px;
+        }
+        .logo {
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            color: #1a73e8;
+            margin-bottom: 20px;
+        }
+        .resume {
+            background: #f0f8ff;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border-left: 4px solid #1a73e8;
+        }
+        .resume p { margin: 5px 0; color: #333; }
+        .prix-total {
+            font-size: 28px;
+            font-weight: bold;
+            color: #2e7d32;
+            text-align: center;
+            margin: 10px 0;
+        }
+        h2 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        label {
+            display: block;
+            margin-top: 15px;
+            color: #555;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 5px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+            box-sizing: border-box;
+        }
+        input:focus {
+            outline: none;
+            border-color: #1a73e8;
+        }
+        .deux-colonnes {
+            display: flex;
+            gap: 15px;
+        }
+        .deux-colonnes > div { flex: 1; }
+        .btn {
+            background: linear-gradient(135deg, #2e7d32, #1b5e20);
+            color: white;
+            border: none;
+            padding: 15px;
+            width: 100%;
+            border-radius: 8px;
+            font-size: 18px;
+            margin-top: 25px;
+            cursor: pointer;
+        }
+        .securite {
+            text-align: center;
+            color: #999;
+            font-size: 12px;
+            margin-top: 15px;
+        }
+        .retour {
+            text-align: center;
+            margin-top: 15px;
+        }
+        .retour a { color: #1a73e8; }
+    </style>
+</head>
+<body>
+    <div class="carte">
+        <div class="logo">✈️ Voyage Express</div>
+
+        <div class="resume">
+            <p>✈️ <strong>Destination :</strong> {{ ville }}</p>
+            <p>🛍️ <strong>Service :</strong> {{ service }}</p>
+            <div class="prix-total">{{ montant }}€</div>
+        </div>
+
+        <h2>💳 Informations de paiement</h2>
+
+        <form action="/confirmation_paiement" method="POST">
+            <input type="hidden" name="ville" value="{{ ville }}">
+            <input type="hidden" name="service" value="{{ service }}">
+            <input type="hidden" name="montant" value="{{ montant }}">
+
+            <label>👤 Nom sur la carte</label>
+            <input type="text" name="nom_carte" placeholder="Ex: JEAN DUPONT" required>
+
+            <label>💳 Numéro de carte</label>
+            <input type="text" name="numero_carte" placeholder="1234 5678 9012 3456" maxlength="19" required>
+
+            <div class="deux-colonnes">
+                <div>
+                    <label>📅 Date d'expiration</label>
+                    <input type="text" name="expiration" placeholder="MM/AA" maxlength="5" required>
+                </div>
+                <div>
+                    <label>🔒 CVV</label>
+                    <input type="text" name="cvv" placeholder="123" maxlength="3" required>
+                </div>
+            </div>
+
+            <label>📧 Email de confirmation</label>
+            <input type="email" name="email" placeholder="votre@email.com" required>
+
+            <button class="btn">🔒 Payer {{ montant }}€</button>
+        </form>
+
+        <div class="securite">
+            🔒 Paiement 100% sécurisé — Vos données sont protégées
+        </div>
+
+        <div class="retour">
+            <a href="/">← Retour à l'accueil</a>
+        </div>
+    </div>
+</body>
+</html>

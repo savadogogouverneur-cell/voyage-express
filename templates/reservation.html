@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Réservation - {{ destination.ville }}</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f0f8ff;
+            display: flex;
+            justify-content: center;
+            padding: 40px;
+        }
+        .carte {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            width: 400px;
+        }
+        h1 { color: #1a73e8; text-align: center; }
+        .emoji { font-size: 60px; text-align: center; }
+        label {
+            display: block;
+            margin-top: 15px;
+            color: #555;
+            font-weight: bold;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        .btn {
+            background-color: #1a73e8;
+            color: white;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            border-radius: 5px;
+            font-size: 16px;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+        .retour {
+            text-align: center;
+            margin-top: 15px;
+        }
+        a { color: #1a73e8; }
+    </style>
+</head>
+<body>
+    <div class="carte">
+        <div class="emoji">{{ destination.emoji }}</div>
+        <h1>Réserver à {{ destination.ville }}</h1>
+        <p style="text-align:center; color:#666;">{{ destination.pays }}</p>
+
+        <form action="/confirmation" method="POST">
+            <input type="hidden" name="ville" value="{{ destination.ville }}">
+
+            <label>📅 Date de départ</label>
+            <input type="date" name="date" required>
+
+            <label>🌙 Nombre de jours</label>
+            <input type="number" name="jours" min="1" max="365" placeholder="Ex: 7" required>
+
+            <label>👥 Nombre de voyageurs</label>
+            <input type="number" name="voyageurs" min="1" max="20" placeholder="Ex: 2" required>
+
+            
+           <button type="submit" class="btn">✈️ Confirmer la réservation</button>
+        </form>
+
+        <div class="retour">
+            <a href="/">← Retour aux destinations</a>
+        </div>
+    </div>
+</body>
+</html>

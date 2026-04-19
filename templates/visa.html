@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Demande de Visa</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f0f8ff;
+            display: flex;
+            justify-content: center;
+            padding: 40px;
+        }
+        .carte {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            width: 450px;
+        }
+        h1 { color: #1a73e8; text-align: center; }
+        label {
+            display: block;
+            margin-top: 15px;
+            color: #555;
+            font-weight: bold;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        .btn {
+            background-color: #1a73e8;
+            color: white;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            border-radius: 5px;
+            font-size: 16px;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+        .info {
+            background: #e3f2fd;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            color: #1a73e8;
+            text-align: center;
+        }
+        a { color: #1a73e8; }
+    </style>
+</head>
+<body>
+    <div class="carte">
+        <div style="font-size:50px; text-align:center">📄</div>
+        <h1>Demande de Visa</h1>
+        <div class="info">
+            ⚡ Traitement rapide en 48h !
+        </div>
+
+        <form action="/confirmation_visa" method="POST">
+            <input type="hidden" name="ville" value="{{ ville }}">
+
+            <label>👤 Nom complet</label>
+            <input type="text" name="nom" placeholder="Ex: Jean Dupont" required>
+
+            <label>🎂 Date de naissance</label>
+            <input type="date" name="naissance" required>
+
+            <label>🌍 Nationalité</label>
+            <input type="text" name="nationalite" placeholder="Ex: Française" required>
+
+            <label>🪪 Numéro de passeport</label>
+            <input type="text" name="passeport" placeholder="Ex: AB123456" required>
+
+            <label>📅 Date d'arrivée prévue</label>
+            <input type="date" name="arrivee" required>
+
+            <label>🎯 Type de visa</label>
+            <select name="type_visa">
+                <option>Touriste</option>
+                <option>Affaires</option>
+                <option>Transit</option>
+            </select>
+
+            <button class="btn">📤 Soumettre la demande</button>
+        </form>
+
+        <div style="text-align:center; margin-top:15px;">
+            <a href="/">← Retour aux destinations</a>
+        </div>
+    </div>
+</body>
+</html>

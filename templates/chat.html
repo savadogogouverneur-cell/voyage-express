@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Chat - Voyage Express</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: Arial;
+            background: #f0f8ff;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .navbar {
+            background: linear-gradient(135deg, #1a73e8, #0d47a1);
+            padding: 15px 30px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .navbar a { color: white; text-decoration: none; }
+        .chat-container {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+        .sidebar {
+            width: 250px;
+            background: white;
+            border-right: 1px solid #ddd;
+            padding: 20px;
+        }
+        .sidebar h3 {
+            color: #1a73e8;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+        .agent {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            background: #f0f8ff;
+        }
+        .agent .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #1a73e8;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        .agent .info .nom { font-weight: bold; font-size: 14px; }
+        .agent .info .statut { color: #2e7d32; font-size: 12px; }
+        .chat-main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .chat-header {
+            background: white;
+            padding: 15px 20px;
+            border-bottom: 1px solid #ddd;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .chat-header .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #1a73e8;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        .messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .message {
+            max-width: 70%;
+            padding: 10px 15px;
+            border-radius: 15px;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        .message.envoye {
+            background: #1a73e8;
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 3px;
+        }
+        .message.recu {
+            background: white;
+            color: #333;
+            align-self: flex-start;
+            border-bottom-left-radius: 3px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .message .heure {
+            font-size: 11px;
+            opacity: 0.7;
+            margin-top: 4px;
+        }
+        .message .auteur {
+            font-size: 11px;
+            font-weight: bold;
+            margin-bottom: 3px;
+            opacity: 0.8;
+        }
+        .chat-input {
+            background: white;
+            padding: 15px 20px;
+            border-top: 1px solid #ddd;
+            display: flex;
+            gap: 10px;
+        }
+        .chat-input input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            font-size: 15px;
+            outline: none;
+        }
+        .chat-input input:focus {
+            border-color: #1a73e8;
+        }
+        .chat-input button {
+            background: #1a73e8;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <div>✈️ Voyage Express — Support Client</div>
+        <a href="/">← Retour à l'accueil</a>
+    </div>
+
+    <div class="chat-container">
+
+        <!-- SIDEBAR -->
+        <div class="sidebar">
+            <h3>👥 Agents disponibles</h3>
+
+            <div class="agent">
+                <div class="avatar">A</div>
+                <div class="info">
+                    <div class="nom">Amadou</div>
+                    <div class="statut">🟢 En ligne</div>
+                </div>
+            </div>
+
+            <div class="agent">
+                <div class="avatar">F</div>
+                <div class="info">
+                    <div class="nom">Fatima</div>
+                    <div class="statut">🟢 En ligne</div>
+                </div>
+            </div>
+
+            <div class="agent">
+                <div class="avatar">K</div>
+                <div class="info">
+                    <div class="nom">Kofi</div>
+                    <div class="statut">🟡 Occupé</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CHAT PRINCIPAL -->
+        <div class="chat-main">
+            <div class="chat-header">
+                <div class="avatar">A</div>
+                <div>
+                    <div style="font-weight:bold;">Amadou</div>
+                    <div style="color:#2e7d32; font-size:12px;">🟢 En ligne — Agent de voyage</div>
+                </div>
+            </div>
+
+            <div class="messages" id="messages">
+                <div class="message recu">
+                    <div class="auteur">Amadou</div>
+                    Bonjour ! Bienvenue sur Voyage Express. Comment puis-je vous aider aujourd'hui ? 😊
+                    <div class="heure">Agent de voyage</div>
+                </div>
+            </div>
+
+            <div class="chat-input">
+                <input type="text" id="message-input" placeholder="Écrivez votre message..." />
+                <button onclick="envoyerMessage()">Envoyer ➤</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        var socket = io();
+        {% if current_user.is_authenticated %}
+        var monNom = "{{ current_user.nom }}";
+        {% else %}
+        var monNom = "Visiteur";
+        {% endif %}
+
+        socket.on("message", function(data) {
+            if (data.nom !== monNom) {
+                ajouterMessage(data.texte, "recu", data.nom);
+            }
+        });
+
+        function envoyerMessage() {
+            var input = document.getElementById("message-input");
+            var texte = input.value.trim();
+            if (texte === "") return;
+
+            ajouterMessage(texte, "envoye", "Vous");
+            socket.emit("message", {texte: texte, nom: monNom});
+            input.value = "";
+        }
+
+        function ajouterMessage(texte, type, auteur) {
+            var messages = document.getElementById("messages");
+            var div = document.createElement("div");
+            div.className = "message " + type;
+
+            var now = new Date();
+            var heure = now.getHours() + ":" + String(now.getMinutes()).padStart(2, "0");
+
+            div.innerHTML = '<div class="auteur">' + auteur + '</div>' + texte + '<div class="heure">' + heure + '</div>';
+            messages.appendChild(div);
+            messages.scrollTop = messages.scrollHeight;
+        }
+
+        document.getElementById("message-input").addEventListener("keypress", function(e) {
+            if (e.key === "Enter") envoyerMessage();
+        });
+    </script>
+
+</body>
+</html>

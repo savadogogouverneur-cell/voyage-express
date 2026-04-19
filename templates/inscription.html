@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Inscription - Voyage Express</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: Arial;
+            background: linear-gradient(135deg, #1a73e8, #0d47a1);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .carte {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            width: 400px;
+        }
+        .logo {
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: #1a73e8;
+            margin-bottom: 25px;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+        .alerte {
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        .alerte.danger { background: #ffebee; color: #c62828; }
+        .alerte.success { background: #e8f5e9; color: #2e7d32; }
+        label {
+            display: block;
+            margin-top: 15px;
+            color: #555;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 5px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+            box-sizing: border-box;
+        }
+        input:focus {
+            outline: none;
+            border-color: #1a73e8;
+        }
+        .btn {
+            background: linear-gradient(135deg, #1a73e8, #0d47a1);
+            color: white;
+            border: none;
+            padding: 13px;
+            width: 100%;
+            border-radius: 8px;
+            font-size: 16px;
+            margin-top: 25px;
+            cursor: pointer;
+        }
+        .lien {
+            text-align: center;
+            margin-top: 15px;
+            color: #666;
+            font-size: 14px;
+        }
+        .lien a { color: #1a73e8; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="carte">
+        <div class="logo">✈️ Voyage Express</div>
+        <h1>Créer un compte</h1>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="alerte {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+            <label>👤 Nom complet</label>
+            <input type="text" name="nom" placeholder="Ex: Jean Dupont" required>
+
+            <label>📧 Email</label>
+            <input type="email" name="email" placeholder="Ex: jean@email.com" required>
+
+            <label>🔒 Mot de passe</label>
+            <input type="password" name="mot_de_passe" placeholder="Minimum 6 caractères" required>
+
+            <button class="btn">✅ Créer mon compte</button>
+        </form>
+
+        <div class="lien">
+            Déjà un compte ? <a href="/connexion">Se connecter</a>
+        </div>
+        <div class="lien">
+            <a href="/">← Retour à l'accueil</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hôtels - {{ ville }}</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f0f8ff;
+            padding: 20px;
+        }
+        h1 { color: #1a73e8; text-align: center; }
+        .grille {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .carte {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            width: 220px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .emoji { font-size: 50px; }
+        .carte h2 { color: #1a73e8; margin: 10px 0 5px; }
+        .prix {
+            color: #2e7d32;
+            font-size: 20px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        .btn {
+            background-color: #1a73e8;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            margin-top: 10px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .retour {
+            text-align: center;
+            margin-top: 20px;
+        }
+        a.retour-lien { color: #1a73e8; }
+    </style>
+</head>
+<body>
+    <h1>🏨 Hôtels à {{ ville }}</h1>
+    <p style="text-align:center; color:#666;">Choisissez votre hébergement</p>
+
+    <div class="grille">
+        {% for hotel in hotels %}
+        <div class="carte">
+            <div class="emoji">{{ hotel.emoji }}</div>
+            <h2>{{ hotel.nom }}</h2>
+            <div>
+                {% for i in range(hotel.etoiles) %}⭐{% endfor %}
+            </div>
+            <div class="prix">{{ hotel.prix }}€ / nuit</div>
+            <a href="/reserver/hotel/{{ ville }}/{{ hotel.nom }}" class="btn">
+                Choisir
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="retour">
+        <a class="retour-lien" href="/">← Retour aux destinations</a>
+    </div>
+</body>
+</html>

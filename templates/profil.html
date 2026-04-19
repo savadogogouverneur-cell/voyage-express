@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mon Profil - Voyage Express</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial; background: #f0f8ff; }
+        .navbar {
+            background: linear-gradient(135deg, #1a73e8, #0d47a1);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+        .navbar a { color: white; text-decoration: none; margin-left: 15px; }
+        .hero {
+            background: linear-gradient(135deg, #1a73e8, #0d47a1);
+            color: white;
+            text-align: center;
+            padding: 40px;
+        }
+        .hero h1 { font-size: 32px; }
+        .hero p { opacity: 0.9; margin-top: 8px; }
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 30px;
+            flex-wrap: wrap;
+        }
+        .stat-carte {
+            background: white;
+            padding: 20px 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            min-width: 150px;
+        }
+        .stat-carte .nombre {
+            font-size: 36px;
+            font-weight: bold;
+            color: #1a73e8;
+        }
+        .stat-carte .label { color: #666; }
+        .section { padding: 20px 40px; }
+        .section h2 {
+            color: #333;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #1a73e8;
+            padding-bottom: 8px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        th {
+            background: #1a73e8;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+        td { padding: 12px; border-bottom: 1px solid #eee; }
+        tr:hover { background: #f5f5f5; }
+        .badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: white;
+        }
+        .badge-bleu { background: #1a73e8; }
+        .badge-vert { background: #2e7d32; }
+        .badge-orange { background: #e65100; }
+        .vide {
+            text-align: center;
+            padding: 20px;
+            color: #999;
+            background: white;
+            border-radius: 10px;
+        }
+        .footer {
+            background: #0d47a1;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <div>✈️ Voyage Express</div>
+        <div>
+            <a href="/">🏠 Accueil</a>
+            <a href="/deconnexion">🚪 Déconnexion</a>
+        </div>
+    </div>
+
+    <div class="hero">
+        <div style="font-size:60px">👤</div>
+        <h1>Bonjour {{ current_user.nom }} !</h1>
+        <p>{{ current_user.email }}</p>
+    </div>
+
+    <div class="stats">
+        <div class="stat-carte">
+            <div class="nombre">{{ reservations|length }}</div>
+            <div class="label">🏨 Réservations</div>
+        </div>
+        <div class="stat-carte">
+            <div class="nombre">{{ billets|length }}</div>
+            <div class="label">✈️ Billets</div>
+        </div>
+        <div class="stat-carte">
+            <div class="nombre">{{ visas|length }}</div>
+            <div class="label">📄 Visas</div>
+        </div>
+    </div>
+
+    <!-- RESERVATIONS -->
+    <div class="section">
+        <h2>🏨 Mes réservations</h2>
+        {% if reservations %}
+        <table>
+            <tr>
+                <th>Ville</th>
+                <th>Date</th>
+                <th>Jours</th>
+                <th>Voyageurs</th>
+            </tr>
+            {% for r in reservations %}
+            <tr>
+                <td><span class="badge badge-bleu">{{ r.ville }}</span></td>
+                <td>{{ r.date }}</td>
+                <td>{{ r.jours }} jours</td>
+                <td>{{ r.voyageurs }} personnes</td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+        <div class="vide">Aucune réservation pour l'instant</div>
+        {% endif %}
+    </div>
+
+    <!-- BILLETS -->
+    <div class="section" style="margin-top:30px;">
+        <h2>✈️ Mes billets d'avion</h2>
+        {% if billets %}
+        <table>
+            <tr>
+                <th>Ville</th>
+                <th>Classe</th>
+                <th>Prix</th>
+            </tr>
+            {% for b in billets %}
+            <tr>
+                <td><span class="badge badge-vert">{{ b.ville }}</span></td>
+                <td>{{ b.classe }}</td>
+                <td>{{ b.prix }}€</td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+        <div class="vide">Aucun billet acheté pour l'instant</div>
+        {% endif %}
+    </div>
+
+    <!-- VISAS -->
+    <div class="section" style="margin-top:30px;">
+        <h2>📄 Mes demandes de visa</h2>
+        {% if visas %}
+        <table>
+            <tr>
+                <th>Destination</th>
+                <th>Type visa</th>
+                <th>Date arrivée</th>
+            </tr>
+            {% for v in visas %}
+            <tr>
+                <td><span class="badge badge-orange">{{ v.ville }}</span></td>
+                <td>{{ v.type_visa }}</td>
+                <td>{{ v.arrivee }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+        <div class="vide">Aucune demande de visa pour l'instant</div>
+        {% endif %}
+    </div>
+
+    <div class="footer">
+        <p>© 2026 Voyage Express</p>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Paiement confirmé - Voyage Express</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: Arial;
+            background: linear-gradient(135deg, #1a73e8, #0d47a1);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .carte {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            width: 450px;
+            text-align: center;
+        }
+        .succes { font-size: 80px; margin-bottom: 10px; }
+        h1 { color: #2e7d32; margin-bottom: 20px; }
+        .recu {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: left;
+            border-left: 4px solid #2e7d32;
+        }
+        .recu p { margin: 8px 0; color: #333; }
+        .montant {
+            font-size: 36px;
+            font-weight: bold;
+            color: #2e7d32;
+            margin: 15px 0;
+        }
+        .reference {
+            background: #e8f5e9;
+            padding: 10px;
+            border-radius: 8px;
+            color: #2e7d32;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #1a73e8, #0d47a1);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            text-decoration: none;
+            margin: 5px;
+        }
+        .btn-vert {
+            background: linear-gradient(135deg, #2e7d32, #1b5e20);
+        }
+    </style>
+</head>
+<body>
+    <div class="carte">
+        <div class="succes">✅</div>
+        <h1>Paiement réussi !</h1>
+
+        <div class="montant">{{ montant }}€</div>
+
+        <div class="recu">
+            <p>✈️ <strong>Destination :</strong> {{ ville }}</p>
+            <p>🛍️ <strong>Service :</strong> {{ service }}</p>
+            <p>👤 <strong>Nom :</strong> {{ nom_carte }}</p>
+            <p>📧 <strong>Email :</strong> {{ email }}</p>
+            <p>📅 <strong>Date :</strong> {{ date }}</p>
+        </div>
+
+        <div class="reference">
+            🔖 Référence : VE-{{ reference }}
+        </div>
+
+        <a href="/profil" class="btn btn-vert">👤 Mon profil</a>
+        <a href="/" class="btn">🏠 Accueil</a>
+    </div>
+</body>
+</html>
